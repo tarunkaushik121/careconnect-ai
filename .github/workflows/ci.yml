@@ -1,0 +1,24 @@
+
+name: CareConnect AI CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Dependencies
+        run: uv sync --frozen
+
+      - name: Ruff Lint Check
+        run: uv run ruff check .
+
+      - name: Run Pytest
+        run: uv run pytest -q
