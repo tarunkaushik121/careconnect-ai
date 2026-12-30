@@ -1,5 +1,5 @@
 import hashlib
-
+from datetime import date
 from app.config import Settings
 from app.ingestion.chunker import split_documents
 from app.ingestion.loaders import load_documents
@@ -9,6 +9,10 @@ def ingest_documents(settings: Settings, vector_store) -> int:
     documents = load_documents()
 
     chunks = split_documents(documents, settings)
+    today = date.today().isoformat()
+
+    for chunk in chunks:
+        chunk.metadata["ingested_at"] = today
 
     chunk_ids = []
 

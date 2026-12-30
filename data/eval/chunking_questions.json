@@ -1,0 +1,27 @@
+
+[
+  {
+    "question": "What happens when a member intake request has missing required fields?",
+    "evidence": "Requests with missing required fields are marked INCOMPLETE"
+  },
+  {
+    "question": "How are duplicate member intake requests classified?",
+    "evidence": "Duplicate intake requests are marked DUPLICATE_REVIEW"
+  },
+  {
+    "question": "What happens when member coverage dates cannot be verified?",
+    "evidence": "When coverage dates cannot be verified, the request is routed for manual review"
+  },
+  {
+    "question": "What status is assigned to claims missing mandatory information?",
+    "evidence": "Claims with missing mandatory information are placed in PENDING_INFORMATION status"
+  },
+  {
+    "question": "How are prior authorization requests handled when supporting documents are needed?",
+    "evidence": "Requests requiring additional supporting documents are marked ADDITIONAL_INFORMATION_REQUIRED"
+  },
+  {
+    "question": "Who handles conflicting member details before they are updated?",
+    "evidence": "Conflicting member details must be escalated to a human reviewer"
+  }
+]

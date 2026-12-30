@@ -1,7 +1,7 @@
 import sys
 import time
 from pathlib import Path
-
+from app.ingestion.metadata import source_label
 # Make the project root importable
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -216,7 +216,7 @@ if question:
                             "unknown",
                         )
 
-                        st.write(f"[{index}] {source}")
+                        st.write(f"[{index}] {source_label(document.metadata)}")
                         st.caption(document.page_content[:500])
 
             st.session_state.messages.append(

@@ -4,7 +4,7 @@ from langchain_core.messages import (
     AIMessage,
     HumanMessage,
 )
-
+from app.ingestion.metadata import source_label
 from app.config import get_settings
 from app.graph.builder import create_graph
 from app.ingestion.pipeline import ingest_documents

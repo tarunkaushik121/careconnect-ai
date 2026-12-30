@@ -3,6 +3,7 @@ from langchain_core.prompts import (
     ChatPromptTemplate,
     MessagesPlaceholder,
 )
+from app.ingestion.metadata import source_label
 
 # 1. Router prompt
 ROUTER_PROMPT = ChatPromptTemplate.from_messages(
@@ -66,12 +67,19 @@ RAG_PROMPT = ChatPromptTemplate.from_messages(
 )
 
 
+
 def format_context(documents: list[Document]) -> str:
+    """Build numbered document context with readable citations."""
+
     parts = []
 
     for index, document in enumerate(documents, start=1):
-        source = document.metadata.get("source", "unknown")
+        source = source_label(document.metadata)
 
-        parts.append(f"[{index}] Source: {source}\n{document.page_content}")
+        parts.append(
+            f"[{index}] Source: {source}\n"
+            f"{document.page_content}"
+        )
 
     return "\n\n---\n\n".join(parts)
+
